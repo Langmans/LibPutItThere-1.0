@@ -9,6 +9,10 @@
 Lets the player move an addon's frame with **whatever they already move the rest with**, for addons that put a
 bar, a window or a tracker on the screen.
 
+> [!NOTE]
+> **Inspiration:** Soakbar. With ElvUI on I wanted to move it with ElvUI's own movers and not with Edit Mode, and
+> so for every addon I make.
+
 | The player has | The frame is moved with |
 |---|---|
 | ElvUI | a mover of its own among ElvUI's (`/moveui`), kept in the ElvUI profile |
