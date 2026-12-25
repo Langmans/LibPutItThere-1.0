@@ -56,7 +56,7 @@
 ---@field options LibPutItThereOptions
 ---@field way? LibPutItThereWay
 ---@field variants table<string, LibPutItThereVariant>
----@field variant LibPutItThereVariant
+---@field variant LibPutItThereVariant the one in use, once Use was called
 ---@field default LibPutItThereSpot
 ---@field editing boolean
 ---@field added? boolean

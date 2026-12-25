@@ -61,6 +61,34 @@ describe("LibPutItThere", function()
         frame:SetSize(1, 1)
     end)
 
+    it("knows its spot before it is used", function()
+        start({ elvui = true })
+        local early = lib:New({ frame = CreateFrame("Frame"), key = "Early", addon = "Tester", title = "Early" })
+        assert.are.equal("\nelvui", early:GetSpot())
+    end)
+
+    it("tells of a layout only once the frame has its place", function()
+        lib = NewClient({ editmode = true })
+        LibStub("LibEditMode").active = "Modern"
+        local told = 0
+        local early = lib:New({
+            frame = CreateFrame("Frame"),
+            key = "Early",
+            addon = "Tester",
+            title = "Early",
+            default = { point = "CENTER", x = 0, y = 0 },
+            get = function() end,
+            set = function() end,
+            onLayout = function()
+                told = told + 1
+            end,
+        })
+        assert.are.equal(0, told)
+        early:Use()
+        lib.OnLayout()
+        assert.are.equal(1, told)
+    end)
+
     it("leaves a frame the addon hangs itself alone", function()
         local hung
         start({ elvui = true }, {

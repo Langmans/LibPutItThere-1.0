@@ -176,7 +176,9 @@ local function EditModeStandIn()
     function LEM:AddFrameSettings(frame, settings)
         self.frames[frame].settings = settings
     end
+    -- With a layout loaded already, it calls back at once.
     function LEM:RegisterCallback(event, callback)
+        if event == "layout" and self:GetActiveLayoutName() then callback() end
         assert(not self.callbacks[event], "registered twice")
         self.callbacks[event] = callback
     end

@@ -68,7 +68,7 @@ In `.pkgmeta`:
 externals:
   Libs/LibPutItThere-1.0:
     url: https://github.com/Langmans/LibPutItThere-1.0.git
-    tag: 1
+    tag: 2
 ```
 
 and include `Libs\LibPutItThere-1.0\lib.xml` after LibStub. The `.toc` also lets it

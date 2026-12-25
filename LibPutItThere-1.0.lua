@@ -4,7 +4,7 @@
 -- But for Edit Mode, which moves the frame itself, they move a holder: an empty frame as large as the addon's,
 -- which hangs from its middle. A frame with several shapes or uses has a holder and a place for each: a variant.
 
-local MAJOR, MINOR = "LibPutItThere-1.0", 1
+local MAJOR, MINOR = "LibPutItThere-1.0", 2
 ---@type LibPutItThere
 local lib = LibStub:NewLibrary(MAJOR, MINOR)
 if not lib then return end
@@ -320,7 +320,8 @@ end
 ---Edit Mode loads a layout.
 function lib.OnLayout()
     ForEach("editmode", function(place)
-        if place.variant then place:Use(place.variant.id) end
+        if not place.variant then return end
+        place:Use(place.variant.id)
         if place.options.onLayout then place.options.onLayout() end
     end)
 end
@@ -416,7 +417,7 @@ function Place:GetSpot(variant, layout)
     ---@type string
     local spot = self.way == "editmode" and (layout or assert(EditMode()):GetActiveLayoutName() or "")
         or "\n" .. (self.way or "")
-    return variant.id == "" and spot or spot .. "\n" .. variant.id
+    return (not variant or variant.id == "") and spot or spot .. "\n" .. variant.id
 end
 
 ---Makes the holder as large as the frame is on the screen.
