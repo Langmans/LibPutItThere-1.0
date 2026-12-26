@@ -203,7 +203,12 @@ end
 ---@return LibPutItThere
 function NewClient(ways)
     ways = ways or {}
-    LibStub, combat, later = nil, false, {}
+    LibStub, combat, later, errors = nil, false, {}, {}
+    -- As in the game: an error goes to the error handler, and the caller goes on.
+    securecallfunction = function(run, ...)
+        local ok, message = pcall(run, ...)
+        if not ok then errors[#errors + 1] = message end
+    end
     dofile("Libs/LibStub/LibStub.lua")
     UIParent = NewFrame("UIParent")
     UIParent.center = { 960, 540 }

@@ -4,7 +4,7 @@
 -- But for Edit Mode, which moves the frame itself, they move a holder: an empty frame as large as the addon's,
 -- which hangs from its middle. A frame with several shapes or uses has a holder and a place for each: a variant.
 
-local MAJOR, MINOR = "LibPutItThere-1.0", 2
+local MAJOR, MINOR = "LibPutItThere-1.0", 3
 ---@type LibPutItThere
 local lib = LibStub:NewLibrary(MAJOR, MINOR)
 if not lib then return end
@@ -291,11 +291,13 @@ WAYS.editmode = {
     end,
 }
 
+---Runs something for every frame a way moves. The frames are of several addons: an error in one is reported, and
+---the others still get their turn.
 ---@param way LibPutItThereWay
 ---@param run fun(place: LibPutItTherePlace)
 local function ForEach(way, run)
     for _, place in ipairs(lib.places) do
-        if place.way == way then run(place) end
+        if place.way == way then securecallfunction(run, place) end
     end
 end
 

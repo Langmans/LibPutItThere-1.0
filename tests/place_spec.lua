@@ -317,6 +317,47 @@ describe("LibPutItThere", function()
         end)
     end)
 
+    it("tells the other addons too when one of them breaks, and leaves the error to be seen", function()
+        for _, way in ipairs({ "elvui", "editmode" }) do
+            start({ [way] = true }, {
+                onEdit = function()
+                    error("a broken example")
+                end,
+                onLayout = function()
+                    error("a broken layout")
+                end,
+            })
+            local told, laid = {}, 0
+            lib:New({
+                frame = CreateFrame("Frame"),
+                key = "Other",
+                addon = "Other",
+                title = "Other",
+                default = { point = "TOP", x = 0, y = 0 },
+                get = function() end,
+                set = function() end,
+                onEdit = function(on)
+                    told[#told + 1] = on
+                end,
+                onLayout = function()
+                    laid = laid + 1
+                end,
+            }):Use()
+            if way == "elvui" then
+                ElvUI[1]:ToggleMoveMode()
+                ElvUI[1]:ToggleMoveMode()
+            else
+                LibStub("LibEditMode").callbacks.enter()
+                LibStub("LibEditMode").callbacks.exit()
+                LibStub("LibEditMode"):Load("Modern")
+                assert.are.equal(1, laid)
+                assert.is_truthy(errors[3]:find("a broken layout", 1, true))
+            end
+            assert.are.same({ true, false }, told, way)
+            assert.is_truthy(errors[1]:find("a broken example", 1, true))
+        end
+    end)
+
     it("goes on with its frames when a newer copy loads", function()
         start({ elvui = true })
         local other = CreateFrame("Frame")

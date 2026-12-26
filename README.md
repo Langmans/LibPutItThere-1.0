@@ -52,6 +52,8 @@ place:Use()
 - Put `ElvUI`, `EllesmereUI` and `BlizzMove` in your `.toc`'s `OptionalDeps`, so they load first.
 - `spot` is an Edit Mode layout's name, or a name for the other way. ElvUI keeps its places itself.
 - Changing `way` takes a reload: LibEditMode does not let go of a frame.
+- All addons share one copy of the library, so its path in an error names the addon that brought that copy. Read on
+  to the first line of an addon's own code. An error in one addon's `onEdit` or `onLayout` does not stop the others.
 
 | Call | Does |
 |---|---|
@@ -72,7 +74,7 @@ In `.pkgmeta`:
 externals:
   Libs/LibPutItThere-1.0:
     url: https://github.com/Langmans/LibPutItThere-1.0.git
-    tag: 2
+    tag: 3
 ```
 
 and include `Libs\LibPutItThere-1.0\lib.xml` after LibStub. The `.toc` also lets it

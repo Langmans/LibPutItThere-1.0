@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### MINOR 3
+
+- An error in one addon's `onEdit` or `onLayout` no longer keeps the other addons from hearing about it.
+
 ### MINOR 2
 
 - `GetSpot` answers before the first `Use` too.
